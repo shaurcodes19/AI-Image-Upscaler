@@ -25,20 +25,23 @@
 
 ---
 
-## 🚀 - Features
+## ✨ Features
 
 * **High-Quality Upscaling**: Uses the powerful Real-ESRGAN model to enhance general images with superior detail.  
-  <img src="assets/comparison2.png" alt="High-Quality Upscaling" width="300"/>
+  <br>
+  <img src="assets/comparison2.png" alt="High-Quality Upscaling" width="220"/>
 
 
 * **Face Restoration**: Integrates GFPGAN to intelligently enhance and restore faces in images.  
-  <img src="assets/comparison1.png" alt="Face Restoration" width="300"/>
+  <br>
+  <img src="assets/comparison1.png" alt="Face Restoration" width="220"/>
 
 
 * **Intuitive GUI**: Modern two-panel user-friendly design built with **PyQt5**, adapts to all screen sizes.
 
 * **Theme Switching**: Supports both light and dark themes for a comfortable user experience.  
-  <img src="assets/theme_transition.gif" alt="Theme Switching" width="300"/>
+  <br>
+  <img src="assets/theme_transition.gif" alt="Theme Switching" width="220"/>
 
 ---
 
