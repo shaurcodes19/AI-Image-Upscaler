@@ -25,7 +25,7 @@
 
 ---
 
-## <kbd>🚀 - Features </kbd>
+## 🚀 - Features
 
 * **High-Quality Upscaling**: Uses the powerful Real-ESRGAN model to enhance general images with superior detail.  
   <img src="assets/comparison2.png" alt="High-Quality Upscaling" width="300"/>
@@ -42,7 +42,7 @@
 
 ---
 
-## <kbd>📦 - Installation </kbd>
+## 📦 - Installation 
 
 1. Make sure you have **Python 3.8** or newer.
 2. To get started, first clone this repository to your local machine.
@@ -78,7 +78,7 @@
 
 ---
 
-## <kbd>⚙️ - Usage ️</kbd>
+## ⚙️ - Usage 
 
 1. After installation, simply run the main Python script to launch the application.
 
@@ -88,7 +88,7 @@
 
 ---
 
-## <kbd>🤝 - Contributing</kbd>
+## 🤝 - Contributing
 
 1. Fork the repo
 2. Create a feature branch
@@ -109,7 +109,7 @@
 
 ---
 
-## <kbd>💖 - Credits and Acknowledgements</kbd>
+## 💖 - Credits and Acknowledgements
 
 This project would not be possible without the incredible work of the open-source community.  
 Special thanks to the following projects:
@@ -126,11 +126,11 @@ Special thanks to the following projects:
 
 ---
 
-## <kbd>📜 - License</kbd>
+## 📜 - License
 
 This project is licensed under the **BSD 3-Clause License** — see the [LICENSE](LICENSE.md) file for details.
 
 ---
 
-<p align="center">Made with ❤️ by <kbd><a href="https://github.com/shaurcodes19">Shaurjya Das</a></kbd></p>
+<p align="center">Made with ❤️ by <a href="https://github.com/shaurcodes19">Shaurjya Das</a></p>
 
