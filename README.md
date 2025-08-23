@@ -1,29 +1,12 @@
-<p align="center">
+<div align="center">
   <img src="assets/icon.png" alt="AI-Image_Upscaler Logo" width="300"/>
-</p>
 
-<p align="center">AI-powered desktop application for intelligent image upscaling and enhancement.</p>
+  <h1>AI Image Upscaler</h1>
+  <h3>A desktop application built with Python for intelligently upscaling and enhancing images using state-of-the-art AI models. This tool is designed to provide high-quality image upscaling with a simple, user-friendly graphical interface.</h3>
 
-<p align="center">
-  <a href="https://github.com/shaurcodes19/AI-Image-Upscaler" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/github/stars/shaurcodes19/AI-Image-Upscaler?style=social" alt="GitHub Stars"/>
-  </a>
-  <a href="https://github.com/shaurcodes19/AI-Image-Upscaler" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/github/forks/shaurcodes19/AI-Image-Upscaler?style=social" alt="GitHub Forks"/>
-  </a>
-  <a href="https://github.com/shaurcodes19/AI-Image-Upscaler/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/badge/License-BSD%203--Clause-blue.svg" alt="License"/>
-  </a>
-</p>
+  <hr>
+</div>
 
-
-
----
-
-# AI Image Upscaler
-### A desktop application built with Python for intelligently upscaling and enhancing images using state-of-the-art AI models. This tool is designed to provide high-quality image upscaling with a simple, user-friendly graphical interface.
-
----
 
 ## ✨ Features
 
