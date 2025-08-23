@@ -1,0 +1,363 @@
+/* styles/theme_transition.qss.template */
+/*
+ * This template defines a modern, themeable QSS (Qt Style Sheet) for a
+ * Qt-based application. It uses placeholder variables (e.g., {{main_bg_color}})
+ * that are intended to be replaced with specific color values for different themes
+ * (e.g., light mode, dark mode).
+ *
+ * The stylesheet provides a consistent look and feel across various widgets,
+ * including the main window, buttons, menu bar, scroll areas, and input fields.
+ * It uses gradients for buttons and progress bars to create a more dynamic visual effect.
+ * Border-radius is used extensively to give a soft, rounded appearance to elements.
+ *
+ * Each section is commented to explain the purpose of the styles applied.
+ */
+
+/* --- Main Window and Global Styles --- */
+/* Styles for the main application window (QMainWindow) and global fonts. */
+QMainWindow {
+    background-color: {{main_bg_color}}; /* Background color of the main window. */
+    color: {{main_text_color}}; /* Default text color for the application. */
+    font-size: 14px;
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif; /* Preferred font stack. */
+}
+
+/* --- Buttons --- */
+/* Styles for primary action buttons. */
+#primaryButton, #mainActionButton {
+    /* Gradient background for a modern look. */
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 {{title_gradient_start}},
+        stop:1 {{title_gradient_end}});
+    color: {{primary_button_text_color}}; /* Text color for the primary buttons. */
+    border: none;
+    border-radius: 8px; /* Rounded corners. */
+    padding: 8px 14px;
+    font-weight: bold;
+    margin: 3px 0;
+}
+
+/* Hover effect for primary buttons. */
+#primaryButton:hover, #mainActionButton:hover {
+    /* Changes gradient on hover for visual feedback. */
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 {{title_hover_gradient_start}},
+        stop:1 {{title_hover_gradient_end}});
+}
+
+/* Specific styles for an accented zoom button. */
+#zoomButtonAccent {
+    /* Uses the same gradient as primary buttons. */
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 {{title_gradient_start}},
+        stop:1 {{title_gradient_end}});
+    color: {{primary_button_text_color}};
+    border: none;
+    border-radius: 8px;
+    padding: 5px;
+    font-weight: bold;
+    margin: 1px;
+}
+
+/* Hover effect for the accented zoom button. */
+#zoomButtonAccent:hover {
+    /* Changes gradient on hover. */
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 {{title_hover_gradient_start}},
+        stop:1 {{title_hover_gradient_end}});
+}
+
+/* Styles for secondary buttons. */
+#secondaryButton, #zoomButton {
+    /* Uses a different, subtler gradient. */
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 {{secondary_button_gradient_start}},
+        stop:1 {{secondary_button_gradient_end}});
+    color: {{secondary_button_text_color}};
+    border: 1px solid {{input_border_color}}; /* Border provides separation. */
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-weight: bold;
+    margin: 1px;
+}
+
+/* Hover effect for secondary buttons. */
+#secondaryButton:hover, #zoomButton:hover {
+    /* Changes gradient and border on hover. */
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 {{secondary_button_hover_gradient_start}},
+        stop:1 {{secondary_button_hover_gradient_end}});
+    border: 1px solid {{title_color}}; /* Border color changes for emphasis. */
+}
+
+/* Styles for the theme button. */
+#themeButton {
+    background-color: {{theme_button_bg_color}};
+    color: {{theme_button_text_color}};
+    border: 2px solid {{frame_border_color}};
+    border-radius: 20px; /* Highly rounded for a distinct look. */
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Hover effect for the theme button. */
+#themeButton:hover {
+    background-color: {{theme_button_hover_bg_color}};
+    border: 2px solid {{title_color}}; /* Border color changes on hover. */
+}
+
+/* --- Frames, Scroll Areas, and Group Boxes --- */
+/* Styles for framed and contained sections of the UI. */
+#leftScrollArea, #rightFrame {
+    background-color: {{frame_bg_color}};
+    border: 2px solid {{frame_border_color}};
+    border-radius: 15px; /* Consistent rounded corners. */
+    margin: 8px;
+}
+
+#leftContentWidget {
+    background-color: {{frame_bg_color}};
+    border-radius: 12px;
+}
+
+#groupBox, QGroupBox {
+    font-weight: bold;
+    font-size: 13px;
+    border: 2px solid {{frame_border_color}};
+    border-radius: 10px;
+    margin-top: 12px; /* Provides space for the title. */
+    padding-top: 15px;
+    padding-bottom: 6px;
+    color: {{main_text_color}};
+    background-color: {{frame_bg_color_rgba}}; /* RGBA allows for transparency. */
+}
+
+/* Styles for the title of a QGroupBox. */
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 3px 10px;
+    color: {{title_color}};
+    font-size: 13px;
+    font-weight: bold;
+    left: 6px;
+    top: 1px;
+}
+
+/* Styles for the comparison view frame. */
+#comparisonView {
+    background-color: {{comparison_bg_color}};
+    border: 2px solid {{comparison_border_color}};
+    border-radius: 10px;
+    margin: 3px;
+}
+
+/* --- Labels and Text --- */
+/* Styles for different types of text labels. */
+QLabel {
+    color: {{main_text_color}}; /* Default label text color. */
+}
+
+#titleLabel, #valueLabel, #perfText {
+    color: {{title_color}}; /* Color for prominent titles and values. */
+    font-weight: bold;
+}
+#titleLabel { margin: 6px 0 8px 0; padding: 3px; }
+#valueLabel, #perfText { margin: 1px; padding: 1px; }
+
+#sectionLabel, #perfLabel {
+    color: {{section_text_color}}; /* Color for section headers. */
+    font-weight: 600;
+}
+#sectionLabel { margin: 3px 0; padding: 1px; }
+#perfLabel { font-weight: bold; }
+
+#infoLabel {
+    color: {{info_text_color}}; /* Color for informational text. */
+    margin: 3px 0;
+    padding: 3px;
+    font-weight: normal;
+}
+
+#statusLabel, #checkBox, QCheckBox {
+    color: {{main_text_color}};
+    font-weight: 600;
+}
+#statusLabel { margin: 3px 0; padding: 3px; }
+
+/* --- Input Widgets (Fields, Combo Boxes, Spin Boxes) --- */
+/* Styles for user input controls. */
+#inputField, #comboBox, #spinBox {
+    background-color: {{input_bg_color}};
+    color: {{input_text_color}};
+    border: 2px solid {{input_border_color}};
+    border-radius: 6px;
+    padding: 8px;
+    margin: 2px 0;
+    selection-background-color: {{title_color}}; /* Highlight color for selected text. */
+}
+
+#comboBox, #spinBox { padding: 6px; }
+
+/* Focus state for input widgets. */
+#inputField:focus, #comboBox:focus, #spinBox:focus {
+    border: 2px solid {{title_color}}; /* Highlight border on focus. */
+}
+
+/* --- Progress and Performance Bars --- */
+/* Styles for progress indicators. */
+#progressBar, #perfBar {
+    background-color: {{progress_bg_color}}; /* Background of the bar. */
+    border: 1px solid {{progress_border_color}};
+    border-radius: 4px;
+    margin: 1px;
+}
+
+#progressBar {
+    border-width: 2px;
+    border-radius: 6px;
+    text-align: center;
+    color: {{progress_text_color}}; /* Text color displayed on the bar. */
+    margin: 3px 0;
+    font-weight: bold;
+}
+
+/* Styles for the filled "chunk" of the progress bar. */
+#progressBar::chunk, #perfBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 {{progress_chunk_gradient_start}},
+        stop:1 {{progress_chunk_gradient_end}});
+    border-radius: 3px;
+    margin: 1px;
+}
+
+/* Specific chunk style for the main progress bar. */
+#progressBar::chunk {
+    stop:1 {{main_progress_chunk_gradient_end}};
+    border-radius: 4px;
+    margin: 2px;
+}
+
+/* --- Check Boxes --- */
+/* Custom styles for check box indicators. */
+#checkBox, QCheckBox { spacing: 6px; }
+
+QCheckBox::indicator {
+    width: 16px; height: 16px; border-radius: 8px; /* Circular shape. */
+    border: 2px solid {{input_border_color}};
+    background-color: {{input_bg_color}};
+}
+
+QCheckBox::indicator:checked {
+    background-color: {{title_color}}; /* Color when checked. */
+    border: 2px solid {{title_color}};
+}
+
+QCheckBox::indicator:hover {
+    border: 2px solid {{title_color}}; /* Border highlight on hover. */
+}
+
+/* --- Sliders --- */
+/* Custom styles for the slider control. */
+#slider, QSlider { background: transparent; }
+
+/* Styles for the slider's track. */
+QSlider::groove:horizontal {
+    background: {{progress_bg_color}};
+    height: 6px; border-radius: 3px;
+    border: 1px solid {{progress_border_color}};
+}
+
+/* Styles for the slider's handle (the thumb). */
+QSlider::handle:horizontal {
+    background: {{title_color}};
+    border: 2px solid {{title_color}};
+    width: 16px; height: 16px; border-radius: 9px; /* Rounded handle. */
+    margin: -6px 0; /* Adjusts position to center on the groove. */
+}
+
+/* Hover effect for the slider handle. */
+QSlider::handle:horizontal:hover {
+    background: {{title_hover_color}};
+}
+
+/* Styles for the filled portion of the slider track. */
+QSlider::sub-page:horizontal {
+    background: {{title_color}};
+    border-radius: 3px;
+}
+
+/* --- Menu and Status Bars --- */
+/* Styles for the top menu bar and bottom status bar. */
+#menuBar, QMenuBar, #statusBar, QStatusBar {
+    background-color: {{menubar_bg_color}};
+    color: {{main_text_color}};
+    border: none;
+    font-weight: 600;
+    padding: 3px;
+}
+
+#statusBar, QStatusBar {
+    background-color: {{statusbar_bg_color}};
+    border-top: 2px solid {{frame_border_color}}; /* Separates status bar from main content. */
+}
+
+QMenuBar::item {
+    background: transparent;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin: 1px;
+}
+
+QMenuBar::item:selected, QMenu::item:selected {
+    background-color: {{title_color}}; /* Highlight for selected menu items. */
+    color: {{primary_button_text_color}};
+}
+
+/* Styles for drop-down menus. */
+#menu, QMenu {
+    background-color: {{frame_bg_color}};
+    color: {{main_text_color}};
+    border: 2px solid {{frame_border_color}};
+    border-radius: 6px;
+    padding: 5px;
+}
+
+QMenu::item {
+    padding: 5px 14px;
+    border-radius: 3px;
+    margin: 1px;
+}
+
+/* --- Scroll Bars --- */
+/* Custom styles for scroll bars to match the overall theme. */
+QScrollBar:vertical, QScrollBar:horizontal {
+    background: {{frame_bg_color}};
+    margin: 0px;
+    border-radius: 7px;
+    border: 1px solid {{frame_border_color}};
+}
+QScrollBar:vertical { width: 14px; }
+QScrollBar:horizontal { height: 14px; }
+
+/* Styles for the scroll bar's handle (the movable part). */
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background: {{title_color}};
+    border-radius: 6px;
+    margin: 2px;
+}
+QScrollBar::handle:vertical { min-height: 20px; }
+QScrollBar::handle:horizontal { min-width: 20px; }
+
+/* Hover effect for the scroll bar handle. */
+QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover {
+    background: {{title_hover_color}};
+}
+
+/* Hides the up/down and left/right arrows on the scroll bar. */
+QScrollBar::add-line, QScrollBar::sub-line {
+    border: none;
+    background: none;
+    height: 0px;
+    width: 0px;
+}

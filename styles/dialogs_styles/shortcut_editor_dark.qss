@@ -1,0 +1,121 @@
+/* styles/dialogs_styles/shortcut_editor_dark.qss */
+
+/*
+* This style sheet defines a dark theme for a dialog window used to edit keyboard shortcuts.
+* It sets the default styles for the dialog and customizes the appearance of labels, input fields, and buttons.
+*/
+
+/*
+* QDialog: Styles the main dialog window.
+* - background-color: Sets a dark gray background.
+* - color: Sets the default text color to white.
+* - font-size: Establishes a base font size for the dialog content.
+*/
+QDialog {
+    background-color: #1c1c1c;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+/*
+* QLabel: Styles standard text labels.
+* - color: Sets the label text to a lighter gray for contrast against the background.
+* - font-size: Sets a slightly smaller font size for the labels.
+* - font-weight: Makes the text bold.
+* - margin: Adds vertical space around the labels.
+* - padding: Adds internal padding.
+*/
+QLabel {
+    color: #dcdcdc;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 3px 0;
+    padding: 1px;
+}
+
+/*
+* QKeySequenceEdit, QLineEdit: Styles input fields used for editing shortcuts or text.
+* - background-color: Sets a pure black background for the input area.
+* - color: Sets the text color to white.
+* - border: Adds a solid gray border.
+* - border-radius: Rounds the corners of the input fields.
+* - padding: Adds internal space around the text.
+* - font-family: Uses a monospace font, which is standard for showing key sequences.
+* - margin: Adds vertical space around the fields.
+* - selection-background-color: Sets the background color for selected text.
+*/
+QKeySequenceEdit, QLineEdit {
+    background-color: #000000;
+    color: #ffffff;
+    border: 2px solid #4b4b4b;
+    border-radius: 6px;
+    padding: 8px;
+    font-family: monospace;
+    margin: 2px 0;
+    selection-background-color: #ffffff;
+}
+
+/*
+* QKeySequenceEdit:focus, QLineEdit:focus: Styles the input fields when they are in focus (active).
+* - border: Changes the border color to white to indicate the active state.
+*/
+QKeySequenceEdit:focus, QLineEdit:focus {
+    border: 2px solid #ffffff;
+}
+
+/*
+* QPushButton: Styles all push buttons.
+* - background-color: Sets a black background for the buttons.
+* - color: Sets the text color to white.
+* - border: Adds a solid gray border.
+* - border-radius: Rounds the corners of the buttons.
+* - padding: Adds internal space for the button text.
+* - margin: Adds vertical space around the buttons.
+*/
+QPushButton {
+    background-color: #000000;
+    color: #ffffff;
+    border: 2px solid #4b4b4b;
+    border-radius: 6px;
+    padding: 6px 12px;
+    margin: 2px 0;
+}
+
+/*
+* QPushButton:hover: Styles buttons when the mouse hovers over them.
+* - background-color: Lightens the background slightly to provide a visual cue.
+* - border: Changes the border color to white to highlight the button.
+*/
+QPushButton:hover {
+    background-color: #1a1a1a;
+    border: 2px solid #ffffff;
+}
+
+/*
+* QPushButton#primaryButton: Styles a specific button identified by the object name "primaryButton".
+* This is a primary action button (e.g., "OK" or "Save").
+* - background: Applies a vertical linear gradient from white to light gray, creating a distinct look.
+* - color: Sets the text color to black to contrast with the light background.
+* - border: Removes the border.
+* - border-radius: Sets a larger border radius for a more prominent, rounded shape.
+* - padding: Increases padding to make the button larger.
+* - font-weight: Makes the text bold.
+* - margin: Adds vertical space.
+*/
+QPushButton#primaryButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ffffff, stop:1 #e0e0e0);
+    color: #000000;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: bold;
+    margin: 3px 0;
+}
+
+/*
+* QPushButton#primaryButton:hover: Styles the primary button when the mouse hovers over it.
+* - background: Applies a different linear gradient to create a hover effect.
+*/
+QPushButton#primaryButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f0f0f0, stop:1 #ffffff);
+}

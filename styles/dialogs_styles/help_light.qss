@@ -1,0 +1,116 @@
+/* styles/dialogs_styles/help_light.qss */
+
+/*
+* This style sheet defines the light theme for the help dialog and its child widgets.
+* It utilizes a light color palette with bright backgrounds and dark text for high contrast and readability in well-lit environments.
+*/
+
+/*
+* QDialog: Styles the main help dialog window.
+* - background-color: Sets the background to a light gray (#f0f0f0).
+* - color: Sets the default text color for the dialog to black (#000000).
+* - font-size: Establishes a base font size for the dialog content.
+*/
+QDialog {
+    background-color: #f0f0f0;
+    color: #000000;
+    font-size: 14px;
+}
+
+/*
+* QTextBrowser: Styles the text browser widget, which is likely used to display help content.
+* - background-color: Sets a pure white background for the text area.
+* - border: Adds a solid light gray border around the text browser.
+* - border-radius: Rounds the corners of the border for a softer look.
+* - color: Sets the text color inside the browser to black.
+* - font-size: Specifies a smaller font size for the content within the browser.
+* - padding: Adds internal spacing around the text for better readability.
+*/
+QTextBrowser {
+    background-color: #ffffff;
+    border: 2px solid #dcdcdc;
+    border-radius: 6px;
+    color: #000000;
+    font-size: 12px;
+    padding: 8px;
+}
+
+/*
+* QLabel: Styles standard labels used for text display.
+* - color: Ensures all QLabel text is black to match the light theme.
+*/
+QLabel {
+    color: #000000;
+}
+
+/*
+* h3: Styles text formatted as an HTML <h3> tag within a rich-text widget like QTextBrowser.
+* - font-size: Increases the font size for headings to make them stand out.
+*/
+h3 {
+    font-size: 16px;
+}
+
+/*
+* kbd: Styles text within an HTML <kbd> (keyboard input) tag.
+* - background-color: Gives the keyboard key representation a light gray background.
+* - border: Adds a slight border to distinguish it from surrounding text.
+* - border-radius: Rounds the corners of the key for a more button-like appearance.
+* - padding: Adds internal spacing for the key text.
+* - font-family: Uses a monospace font for a consistent, code-like appearance.
+*/
+kbd {
+    background-color: #e1e1e1;
+    border: 1px solid #b4b4b4;
+    border-radius: 3px;
+    padding: 2px 4px;
+    font-family: monospace;
+}
+
+/*
+* QGroupBox: Styles the container widget used to group related widgets.
+* This section styles both the group box frame and its title.
+*
+* - font-weight: Makes the title bold.
+* - font-size: Sets the font size for the title.
+* - border: Adds a solid light gray border around the group box.
+* - border-radius: Rounds the corners of the group box frame.
+* - margin-top: Creates space at the top for the title to be placed.
+* - padding-top: Adds internal spacing at the top to prevent content from overlapping the title.
+* - padding-bottom: Adds internal spacing at the bottom.
+* - color: Sets the color of the title text.
+* - background-color: Fills the group box with a semi-transparent white background (220/255 opacity).
+*/
+QGroupBox {
+    font-weight: bold;
+    font-size: 13px;
+    border: 2px solid #dcdcdc;
+    border-radius: 10px;
+    margin-top: 12px;
+    padding-top: 15px;
+    padding-bottom: 6px;
+    color: #000000;
+    background-color: rgba(255, 255, 255, 220);
+}
+
+/*
+* QGroupBox::title: Styles the title specifically, separate from the rest of the group box.
+* - subcontrol-origin: margin: Positions the title relative to the group box's margin.
+* - subcontrol-position: top left: Aligns the title to the top-left corner.
+* - padding: Adds spacing around the title text.
+* - color: Sets the color of the title text (redundant, but good practice to be explicit).
+* - font-size: Sets the font size of the title.
+* - font-weight: Makes the title bold (redundant, but good practice).
+* - left: Offsets the title from the left edge.
+* - top: Offsets the title from the top edge, moving it into the margin space.
+*/
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 3px 10px;
+    color: #000000;
+    font-size: 13px;
+    font-weight: bold;
+    left: 6px;
+    top: 1px;
+}
