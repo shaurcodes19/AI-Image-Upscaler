@@ -92,7 +92,7 @@ class ESRGAN_GUI(QMainWindow):
         """Initializes the main window, settings, UI, and event connections."""
         super().__init__()
         self.setWindowTitle("AI Image Upscaler v1")
-        self.setWindowIcon(QIcon(resource_path("icon.ico")))
+        self.setWindowIcon(QIcon(resource_path("assets/icon.ico")))
         self.setAcceptDrops(True)  # Enable drag-and-drop functionality.
 
         # --- Core Components ---
