@@ -7,9 +7,10 @@ Shortcut Editor dialogs.
 
 from PyQt5.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
                              QFormLayout, QKeySequenceEdit, QSpacerItem, QSizePolicy,
-                             QHeaderView, QTableWidget, QTableWidgetItem, QTextBrowser)
+                             QHeaderView, QTableWidget, QTableWidgetItem, QTextBrowser, QGroupBox)
 from PyQt5.QtCore import Qt, pyqtSignal
 from PyQt5.QtGui import QKeySequence, QFont
+from utils import resource_path
 
 
 # =============================================================================
@@ -25,28 +26,48 @@ class HelpDialog(QDialog):
     def __init__(self, shortcuts, theme, parent=None):
         super().__init__(parent)
         self.setWindowTitle("Help")
-        self.setFixedSize(500, 600)
+        self.setFixedSize(500, 750)
 
         # --- Main layout ---
         layout = QVBoxLayout(self)
         layout.setSpacing(15)
 
-        # --- Help text (larger font) ---
-        help_text_label = QLabel(
-            "<h3>How It Works</h3>"
-            "<ol>"
-            "<li>Select an image with <b>Browse</b> or drag-and-drop.</li>"
-            "<li>Choose your upscale factor and quality.</li>"
-            "<li>Click <b>Start Upscaling</b>.</li>"
-            "<li>The before/after preview appears; drag the slider to compare.</li>"
-            "</ol>"
-            "<p><b>Tip:</b> Hold <kbd>Ctrl + Mouse-Wheel</kbd> to zoom the preview.</p>"
+        # --- Help Text Box ---
+        # A separate QGroupBox for the detailed "How It Works" content
+        self.how_it_works_group = QGroupBox("▣  How It Works")
+        self.how_it_works_group.setObjectName("groupBox")  # Reuse the groupbox style
+        how_it_works_layout = QVBoxLayout(self.how_it_works_group)
+        how_it_works_layout.setContentsMargins(10, 10, 10, 10)
+
+        help_text_browser = QTextBrowser()
+        help_text_browser.setOpenExternalLinks(True)
+        help_text_browser.setReadOnly(True)
+        # We can use our detailed markdown content here
+        help_text_browser.setMarkdown(
+            "Welcome to the AI Image Upscaler! This guide will walk you through a complete upscaling workflow, "
+            "from loading your first image to analyzing the final result.\n\n"
+            "**1. Add Images to the Queue**\n\n"
+            "Start by adding one or more images you want to upscale. The app supports a variety of common image formats "
+            "(`.png`, `.jpg`, `.jpeg`, `.bmp`, `.webp`, `.gif`, `.tiff`). Drag-and-drop or click **Add Files...**.\n\n"
+            "**2. Configure Your Upscale Settings**\n\n"
+            "The sidebar on the left gives you full control over the upscaling process. Adjust the **Upscale Factor**, "
+            "choose a **Quality Preset**, and enable **Face Enhancement** for portraits.\n\n"
+            "**3. Start the Upscaling Process**\n\n"
+            "Once your files are in the queue and your settings are configured, click the **Start Upscaling** button. "
+            "The application will begin processing your files one by one in the background.\n\n"
+            "**4. Compare and Review the Results**\n\n"
+            "After each image is processed, it will automatically appear in the **Preview** window on the right. "
+            "Drag the vertical slider to compare the original and the newly upscaled image. Use the **◀** and **▶** buttons to cycle through results.\n\n"
+            "**Tip:** Hold <kbd>Ctrl + Mouse-Wheel</kbd> to zoom the preview."
         )
-        help_text_label.setWordWrap(True)
-        help_text_label.setStyleSheet("font-size: 14px;")
-        layout.addWidget(help_text_label)
+        how_it_works_layout.addWidget(help_text_browser)
+        layout.addWidget(self.how_it_works_group)
 
         # --- Shortcut table (8 × 2) ---
+        self.shortcut_group = QGroupBox("▣  Keyboard Shortcuts")
+        self.shortcut_group.setObjectName("groupBox")
+        shortcut_layout = QVBoxLayout(self.shortcut_group)
+
         table = QTableWidget(len(shortcuts), 2, self)
         table.verticalHeader().setVisible(False)
         table.horizontalHeader().setVisible(False)
@@ -56,42 +77,33 @@ class HelpDialog(QDialog):
         table.setSelectionMode(QTableWidget.NoSelection)
         table.setShowGrid(True)
         table.setAlternatingRowColors(True)
-        # CHANGED: Explicitly disable the vertical scrollbar
         table.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
 
         # --- Fill table ---
         for row, (name, data) in enumerate(shortcuts.items()):
-            # First column (action) as bold text
             action_item = QTableWidgetItem(data['display_name'])
             action_item.setFont(QFont("Segoe UI", 10, QFont.Bold))
             table.setItem(row, 0, action_item)
 
-            # Second column (shortcut)
             shortcut_text = data['shortcut']
-
-            # Split the shortcut into individual keys (e.g., "Ctrl", "O")
             keys = shortcut_text.split('+')
-            # Wrap each individual key in <kbd> tags for consistent styling
             wrapped_keys = [f"<kbd>{key.strip()}</kbd>" for key in keys]
-            # Join them back together with a plus sign
             shortcut_html = " + ".join(wrapped_keys)
 
             shortcut_label = QLabel(shortcut_html)
             shortcut_label.setTextFormat(Qt.RichText)
             shortcut_label.setAlignment(Qt.AlignCenter)
             shortcut_label.setStyleSheet("font-size: 13px;")
-
             table.setCellWidget(row, 1, shortcut_label)
 
-        # CHANGED: Calculate the exact height needed and fix the table size
         table.resizeRowsToContents()
         content_height = sum(table.rowHeight(r) for r in range(table.rowCount()))
         header_height = table.horizontalHeader().height()
-        # Add 2px for the top/bottom border
         total_height = content_height + header_height + 2
         table.setFixedHeight(total_height)
 
-        layout.addWidget(table)
+        shortcut_layout.addWidget(table)
+        layout.addWidget(self.shortcut_group)
 
         layout.addStretch()
 
@@ -112,77 +124,54 @@ class HelpDialog(QDialog):
         self.adjustSize()
 
     def apply_theme(self, theme, table):
-        """Applies a dark or light theme to the dialog and table."""
-        if theme == 'dark':
-            self.setStyleSheet("""
-                QDialog {
-                    background-color: #1c1c1c;
-                    color: #ffffff;
-                    font-size: 14px;
-                }
-                QLabel {
-                    color: #ffffff;
-                }
-                h3 {
-                    font-size: 16px;
-                }
-                kbd {
-                    background-color: #444;
-                    border: 1px solid #666;
-                    border-radius: 3px;
-                    padding: 2px 4px;
-                    font-family: monospace;
-                }
-            """)
-            table.setStyleSheet("""
-                QTableWidget {
-                    border: 1px solid #444;
-                    border-radius: 6px;
-                    background-color: #2a2a2a;
-                    alternate-background-color: #242424;
-                    gridline-color: #555;
-                    color: #ffffff;
-                }
-                QTableWidget QLabel {
-                    color: #ffffff;
-                    background-color: transparent;
-                }
-            """)
-        else:  # light theme
-            self.setStyleSheet("""
-                QDialog {
-                    background-color: #f0f0f0;
-                    color: #000000;
-                    font-size: 14px;
-                }
-                QLabel {
-                    color: #000000;
-                }
-                h3 {
-                    font-size: 16px;
-                }
-                kbd {
-                    background-color: #e1e1e1;
-                    border: 1px solid #b4b4b4;
-                    border-radius: 3px;
-                    padding: 2px 4px;
-                    font-family: monospace;
-                }
-            """)
-            table.setStyleSheet("""
-                QTableWidget {
-                    border: 1px solid #888;
-                    border-radius: 6px;
-                    background-color: #ffffff;
-                    alternate-background-color: #f9f9f9;
-                    gridline-color: #aaa;
-                    color: #000000;
-                }
-                QTableWidget QLabel {
-                    color: #000000;
-                    background-color: transparent;
-                }
-            """)
+        """
+        Loads and returns the complete QSS string from an external file.
+        """
+        # 1. Determine the correct filename based on the theme
+        filename = "help_dark.qss" if theme == "dark" else "help_light.qss"
+
+        # 2. Get the correct, full path to the file
+        # This uses the resource_path function from your utils.py to ensure it works
+        # when the app is running normally and when it's bundled into an executable.
+        stylesheet_path = resource_path(f"styles/dialogs_styles/{filename}")
+
+        # 3. Read and set the file's content
+        try:
+            with open(stylesheet_path, "r") as f:
+                self.setStyleSheet(f.read())
+            if theme == 'dark':
+                table.setStyleSheet("""
+                    QTableWidget {
+                        border: 1px solid #444;
+                        border-radius: 6px;
+                        background-color: #2a2a2a;
+                        alternate-background-color: #242424;
+                        gridline-color: #555;
+                        color: #ffffff;
+                    }
+                    QTableWidget QLabel {
+                        color: #ffffff;
+                        background-color: transparent;
+                    }
+                """)
+            else:  # light theme
+                table.setStyleSheet("""
+                    QTableWidget {
+                        border: 1px solid #888;
+                        border-radius: 6px;
+                        background-color: #ffffff;
+                        alternate-background-color: #f9f9f9;
+                        gridline-color: #aaa;
+                        color: #000000;
+                    }
+                    QTableWidget QLabel {
+                        color: #000000;
+                        background-color: transparent;
+                    }
+                """)
+        except FileNotFoundError:
+            print(f"Error: Stylesheet not found at '{stylesheet_path}'")
+            return ""  # Fallback to an empty stylesheet if the file is missing
 
 
 # =============================================================================
@@ -239,111 +228,24 @@ class ShortcutEditorDialog(QDialog):
         self.apply_theme(theme)
 
     def apply_theme(self, theme):
-        """Applies a dark or light theme to the dialog."""
-        if theme == 'dark':
-            self.setStyleSheet("""
-                QDialog {
-                    background-color: #1c1c1c;
-                    color: #ffffff;
-                    font-size: 14px; 
-                }
-                QLabel {
-                    color: #dcdcdc;
-                    font-size: 13px;
-                    font-weight: bold;
-                    margin: 3px 0;
-                    padding: 1px;
-                }
-                QKeySequenceEdit, QLineEdit {
-                    background-color: #000000;
-                    color: #ffffff;
-                    border: 2px solid #4b4b4b;
-                    border-radius: 6px;
-                    padding: 8px;
-                    font-family: monospace;
-                    margin: 2px 0;
-                    selection-background-color: #ffffff;
-                }
-                QKeySequenceEdit:focus, QLineEdit:focus {
-                    border: 2px solid #ffffff;
-                }
-                QPushButton {
-                    background-color: #000000;
-                    color: #ffffff;
-                    border: 2px solid #4b4b4b;
-                    border-radius: 6px;
-                    padding: 6px 12px;
-                    margin: 2px 0;
-                }
-                QPushButton:hover {
-                    background-color: #1a1a1a;
-                    border: 2px solid #ffffff;
-                }
-                QPushButton#primaryButton {
-                    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ffffff, stop:1 #e0e0e0);
-                    color: #000000;
-                    border: none;
-                    border-radius: 8px;
-                    padding: 8px 14px;
-                    font-weight: bold;
-                    margin: 3px 0;
-                }
-                QPushButton#primaryButton:hover {
-                    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f0f0f0, stop:1 #ffffff);
-                }
-            """)
-        else:  # light theme
-            self.setStyleSheet("""
-                QDialog {
-                    background-color: #f0f0f0;
-                    color: #000000;
-                    font-size: 14px; 
-                }
-                QLabel {
-                    color: #3c3c3c;
-                    font-size: 13px;
-                    font-weight: bold;
-                    margin: 3px 0;
-                    padding: 1px;
-                }
-                QKeySequenceEdit, QLineEdit {
-                    background-color: #ffffff;
-                    color: #000000;
-                    border: 2px solid #dcdcdc;
-                    border-radius: 6px;
-                    padding: 8px;
-                    font-family: monospace;
-                    margin: 2px 0;
-                    selection-background-color: #000000;
-                }
-                QKeySequenceEdit:focus, QLineEdit:focus {
-                    border: 2px solid #000000;
-                }
-                QPushButton {
-                    background-color: #ffffff;
-                    color: #000000;
-                    border: 2px solid #dcdcdc;
-                    border-radius: 6px;
-                    padding: 6px 12px;
-                    margin: 2px 0;
-                }
-                QPushButton:hover {
-                    background-color: #e6e6e6;
-                    border: 2px solid #000000;
-                }
-                QPushButton#primaryButton {
-                    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #000000, stop:1 #1a1a1a);
-                    color: #ffffff;
-                    border: none;
-                    border-radius: 8px;
-                    padding: 8px 14px;
-                    font-weight: bold;
-                    margin: 3px 0;
-                }
-                QPushButton#primaryButton:hover {
-                    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #1a1a1a, stop:1 #000000);
-                }
-            """)
+        """
+        Loads and returns the complete QSS string from an external file.
+        """
+        # 1. Determine the correct filename based on the theme
+        filename = "shortcut_editor_dark.qss" if theme == "dark" else "shortcut_editor_light.qss"
+
+        # 2. Get the correct, full path to the file
+        # This uses the resource_path function from your utils.py to ensure it works
+        # when the app is running normally and when it's bundled into an executable.
+        stylesheet_path = resource_path(f"styles/dialogs_styles/{filename}")
+
+        # 3. Read and set the file's content
+        try:
+            with open(stylesheet_path, "r") as f:
+                self.setStyleSheet(f.read())
+        except FileNotFoundError:
+            print(f"Error: Stylesheet not found at '{stylesheet_path}'")
+            return ""  # Fallback to an empty stylesheet if the file is missing
 
     def save_shortcuts(self):
         """
