@@ -1,0 +1,2 @@
+gfpgan/**/* filter=lfs diff=lfs merge=lfs -text
+vendor/**/* filter=lfs diff=lfs merge=lfs -text
